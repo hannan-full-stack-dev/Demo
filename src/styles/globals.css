@@ -1,0 +1,101 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    border-color: hsl(0, 0%, 7%, 0.1);
+  }
+
+  svg.lucide {
+    flex-shrink: 0;
+  }
+
+  body {
+    @apply bg-academy-cream text-academy-navy font-sans antialiased;
+    font-family: 'Inter', sans-serif;
+    transition: background-color 0.3s ease, color 0.3s ease;
+  }
+
+  /* Premium CSS Keyframe Animations */
+  @keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-20px); }
+  }
+
+  @keyframes float-slow {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-30px); }
+  }
+
+  @keyframes shimmer {
+    0%, 100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+  }
+
+  @keyframes pulse-glow {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.7; transform: scale(1.05); }
+  }
+
+  @keyframes marquee {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+}
+
+@layer utilities {
+  .float-animation {
+    animation: float 6s ease-in-out infinite;
+  }
+
+  .float-slow {
+    animation: float-slow 8s ease-in-out infinite;
+  }
+
+  .shimmer {
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+    animation: shimmer 3s ease-in-out infinite;
+  }
+
+  .pulse-glow {
+    animation: pulse-glow 4s ease-in-out infinite;
+  }
+
+  .marquee {
+    display: inline-block;
+    animation: marquee 20s linear infinite;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 px-6 py-3 bg-academy-red text-white font-semibold rounded-lg
+           hover:bg-academy-redHover transition-all duration-300 cursor-pointer
+           focus-visible:ring-2 focus-visible:ring-academy-red focus-visible:ring-offset-2;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 px-6 py-3 bg-transparent border-2 border-academy-red text-academy-red font-semibold rounded-lg
+           hover:bg-academy-red hover:text-white transition-all duration-300 cursor-pointer
+           focus-visible:ring-2 focus-visible:ring-academy-red focus-visible:ring-offset-2;
+  }
+
+  .btn-gold {
+    @apply inline-flex items-center justify-center gap-2 px-6 py-3 bg-academy-gold text-academy-navy font-semibold rounded-lg
+           hover:bg-academy-goldLight transition-all duration-300 cursor-pointer
+           focus-visible:ring-2 focus-visible:ring-academy-gold focus-visible:ring-offset-2;
+  }
+
+  .section-title {
+    @apply font-bold text-3xl md:text-4xl lg:text-5xl tracking-tight;
+  }
+
+  .section-subtitle {
+    @apply text-lg text-gray-600 max-w-2xl mx-auto text-center;
+  }
+
+  .card {
+    @apply bg-white rounded-xl shadow-md p-4 sm:p-6 hover:shadow-lg transition-all duration-300 hover:-translate-y-1;
+  }
+}
